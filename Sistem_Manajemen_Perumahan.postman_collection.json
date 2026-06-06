@@ -1,0 +1,278 @@
+{
+  "info": {
+    "name": "Sistem Manajemen Perumahan API",
+    "description": "API collection for testing Sistem Manajemen Perumahan features (CRUD lengkap).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://sistem-manajemen-perumahan-backend.test",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Residents (Penghuni)",
+      "item": [
+        {
+          "name": "Get All Residents",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Accept", "value": "application/json"}],
+            "url": { "raw": "{{base_url}}/api/residents", "host": ["{{base_url}}"], "path": ["api", "residents"] }
+          }
+        },
+        {
+          "name": "Create Resident",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Accept", "value": "application/json"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"John Doe\",\n  \"status\": \"tetap\",\n  \"phone_number\": \"081234567890\",\n  \"is_married\": true\n}"
+            },
+            "url": { "raw": "{{base_url}}/api/residents", "host": ["{{base_url}}"], "path": ["api", "residents"] }
+          }
+        },
+        {
+          "name": "Get Single Resident",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Accept", "value": "application/json"}],
+            "url": { "raw": "{{base_url}}/api/residents/1", "host": ["{{base_url}}"], "path": ["api", "residents", "1"] }
+          }
+        },
+        {
+          "name": "Update Resident",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {"key": "Accept", "value": "application/json"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"John Doe Updated\",\n  \"status\": \"kontrak\",\n  \"phone_number\": \"089876543210\",\n  \"is_married\": false\n}"
+            },
+            "url": { "raw": "{{base_url}}/api/residents/1", "host": ["{{base_url}}"], "path": ["api", "residents", "1"] }
+          }
+        },
+        {
+          "name": "Delete Resident",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "Accept", "value": "application/json"}],
+            "url": { "raw": "{{base_url}}/api/residents/1", "host": ["{{base_url}}"], "path": ["api", "residents", "1"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Houses (Rumah)",
+      "item": [
+        {
+          "name": "Get All Houses",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Accept", "value": "application/json"}],
+            "url": { "raw": "{{base_url}}/api/houses", "host": ["{{base_url}}"], "path": ["api", "houses"] }
+          }
+        },
+        {
+          "name": "Create House",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Accept", "value": "application/json"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"house_code\": \"A-99\",\n  \"status\": \"tidak_dihuni\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/api/houses", "host": ["{{base_url}}"], "path": ["api", "houses"] }
+          }
+        },
+        {
+          "name": "Get Single House",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Accept", "value": "application/json"}],
+            "url": { "raw": "{{base_url}}/api/houses/1", "host": ["{{base_url}}"], "path": ["api", "houses", "1"] }
+          }
+        },
+        {
+          "name": "Update House",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {"key": "Accept", "value": "application/json"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"dihuni\",\n  \"current_resident_id\": 1\n}"
+            },
+            "url": { "raw": "{{base_url}}/api/houses/1", "host": ["{{base_url}}"], "path": ["api", "houses", "1"] }
+          }
+        },
+        {
+          "name": "Delete House",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "Accept", "value": "application/json"}],
+            "url": { "raw": "{{base_url}}/api/houses/1", "host": ["{{base_url}}"], "path": ["api", "houses", "1"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Payments (Pembayaran)",
+      "item": [
+        {
+          "name": "Get All Payments",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Accept", "value": "application/json"}],
+            "url": { "raw": "{{base_url}}/api/payments", "host": ["{{base_url}}"], "path": ["api", "payments"] }
+          }
+        },
+        {
+          "name": "Create Payment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Accept", "value": "application/json"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"house_id\": 1,\n  \"resident_id\": 1,\n  \"amount\": 150000,\n  \"payment_date\": \"2026-06-05\",\n  \"type\": \"kebersihan\",\n  \"for_month\": \"2026-06\",\n  \"status\": \"lunas\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/api/payments", "host": ["{{base_url}}"], "path": ["api", "payments"] }
+          }
+        },
+        {
+          "name": "Get Single Payment",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Accept", "value": "application/json"}],
+            "url": { "raw": "{{base_url}}/api/payments/1", "host": ["{{base_url}}"], "path": ["api", "payments", "1"] }
+          }
+        },
+        {
+          "name": "Update Payment",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {"key": "Accept", "value": "application/json"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"lunas\",\n  \"amount\": 175000\n}"
+            },
+            "url": { "raw": "{{base_url}}/api/payments/1", "host": ["{{base_url}}"], "path": ["api", "payments", "1"] }
+          }
+        },
+        {
+          "name": "Delete Payment",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "Accept", "value": "application/json"}],
+            "url": { "raw": "{{base_url}}/api/payments/1", "host": ["{{base_url}}"], "path": ["api", "payments", "1"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Expenses (Pengeluaran)",
+      "item": [
+        {
+          "name": "Get All Expenses",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Accept", "value": "application/json"}],
+            "url": { "raw": "{{base_url}}/api/expenses", "host": ["{{base_url}}"], "path": ["api", "expenses"] }
+          }
+        },
+        {
+          "name": "Create Expense",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Accept", "value": "application/json"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Perbaikan Lampu Jalan\",\n  \"amount\": 250000,\n  \"expense_date\": \"2026-06-05\",\n  \"type\": \"insidental\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/api/expenses", "host": ["{{base_url}}"], "path": ["api", "expenses"] }
+          }
+        },
+        {
+          "name": "Get Single Expense",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Accept", "value": "application/json"}],
+            "url": { "raw": "{{base_url}}/api/expenses/1", "host": ["{{base_url}}"], "path": ["api", "expenses", "1"] }
+          }
+        },
+        {
+          "name": "Update Expense",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {"key": "Accept", "value": "application/json"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Perbaikan Lampu Jalan (Revisi)\",\n  \"amount\": 300000,\n  \"type\": \"rutin\"\n}"
+            },
+            "url": { "raw": "{{base_url}}/api/expenses/1", "host": ["{{base_url}}"], "path": ["api", "expenses", "1"] }
+          }
+        },
+        {
+          "name": "Delete Expense",
+          "request": {
+            "method": "DELETE",
+            "header": [{"key": "Accept", "value": "application/json"}],
+            "url": { "raw": "{{base_url}}/api/expenses/1", "host": ["{{base_url}}"], "path": ["api", "expenses", "1"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reports (Laporan)",
+      "item": [
+        {
+          "name": "Get Summary (tahun ini)",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Accept", "value": "application/json"}],
+            "url": {
+              "raw": "{{base_url}}/api/reports/summary?year=2026",
+              "host": ["{{base_url}}"],
+              "path": ["api", "reports", "summary"],
+              "query": [{"key": "year", "value": "2026"}]
+            }
+          }
+        },
+        {
+          "name": "Get Detail by Month",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Accept", "value": "application/json"}],
+            "url": { "raw": "{{base_url}}/api/reports/detail/2026-06", "host": ["{{base_url}}"], "path": ["api", "reports", "detail", "2026-06"] }
+          }
+        }
+      ]
+    }
+  ]
+}
